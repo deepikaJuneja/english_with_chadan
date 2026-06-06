@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "667733589075",
+    "project_id": "fir-ios-62d85",
+    "storage_bucket": "fir-ios-62d85.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667733589075:android:96deeb5aa66302eeb31aa6",
+        "android_client_info": {
+          "package_name": "com.ashuenglish.chadanenglish"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwGJVlNWkw9UCXWcVgRa8YjRsjWDoFrZU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
