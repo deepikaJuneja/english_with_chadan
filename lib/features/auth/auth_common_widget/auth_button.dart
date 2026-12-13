@@ -11,9 +11,11 @@ class AuthButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size.width;
+    final isTab = screenSize > 600;
     return SizedBox(
       height: 50,
-      width: double.infinity,
+      width: isTab?800:double.infinity,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(

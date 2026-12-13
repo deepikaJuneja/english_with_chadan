@@ -15,8 +15,11 @@ class AuthTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screensize = MediaQuery.of(context).size.width;
+    final isTab = screensize > 600;
     return SizedBox(
       height: 50,
+      width: isTab ? 800: double.infinity,
       child: TextField(
         controller: textEditingController,
         autofocus: false,

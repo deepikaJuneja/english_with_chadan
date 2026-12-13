@@ -50,57 +50,61 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isTablet = screenWidth > 600;
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SizedBox(
-        width: double.infinity,
-        height: double.infinity,
-        child: Stack(
-          children: [
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Image.asset(
-                  AppImages.splashLogo,
-                  width: double.infinity,
+      body: Center(
+        child: SizedBox(
+          width: isTablet ? 550.0 : 340.0,
+          height: double.infinity,
+          child: Stack(
+            children: [
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Image.asset(
+                    AppImages.splashLogo,
+                    width: double.infinity,
+                  ),
                 ),
               ),
-            ),
 
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: SizedBox(
-                height: 100,
-                child: Column(
-                  children: [
-                    AnimatedBuilder(
-                      animation: animationController!,
-                      builder: (context, child) {
-                        return Transform.rotate(
-                          angle: animationController!.value * (2 * pi),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: SizedBox(
+                  height: 100,
+                  child: Column(
+                    children: [
+                      AnimatedBuilder(
+                        animation: animationController!,
+                        builder: (context, child) {
+                          return Transform.rotate(
+                            angle: animationController!.value * (2 * pi),
 
-                          child: Icon(
-                            Icons.star,
-                            size: 35,
-                            color: Colors.black,
-                          ),
-                        );
-                      },
-                    ),
-                    SizedBox(height: 10),
-                    Text(
-                      "Loading...",
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                            child: Icon(
+                              Icons.star,
+                              size: 35,
+                              color: Colors.black,
+                            ),
+                          );
+                        },
                       ),
-                    ),
-                  ],
+                      SizedBox(height: 10),
+                      Text(
+                        "Loading...",
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

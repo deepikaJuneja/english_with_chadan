@@ -76,7 +76,7 @@ class _BuunyVideosState extends State<BuunyVideos> {
 
             var data = snapshot.data!;
             var videos = data["videos"] as List;
-
+            final screenHeight =  MediaQuery.of(context).size.height;
             return SingleChildScrollView(
               child: Column(
                 children: [
@@ -88,19 +88,21 @@ class _BuunyVideosState extends State<BuunyVideos> {
                           ? videos[0]["video_id"]
                           : currentIdValue;
 
-                      return AspectRatio(
-                        aspectRatio: 16 / 9,
-                        child: BunnyPlayerView(
-                          key: ValueKey(effectiveId),
-                          accessKey: null,
-                          videoId: effectiveId,
-                          libraryId: 613183,
-                          isPortrait: false,
+                      return ConstrainedBox(constraints: BoxConstraints(maxHeight: screenHeight * 0.50),
+                        child: AspectRatio(
+                          aspectRatio: 16 / 9,
+                          child: BunnyPlayerView(
+                            key: ValueKey(effectiveId),
+                            accessKey: null,
+                            videoId: effectiveId,
+                            libraryId: 613183,
+                            isPortrait: false,
 
-                          // IMPORTANT:
-                          // Test ke liye FALSE rakho.
-                          // Agar TRUE pe problem aati hai to Bunny ka internal flag conflict kar raha hai.
-                          isScreenShotProtectEnable: false,
+                            // IMPORTANT:
+                            // Test ke liye FALSE rakho.
+                            // Agar TRUE pe problem aati hai to Bunny ka internal flag conflict kar raha hai.
+                            isScreenShotProtectEnable: false,
+                          ),
                         ),
                       );
                     },

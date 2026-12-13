@@ -102,22 +102,15 @@ class HelpPage extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
-                            flex: 9,
-
-                            child: Text(
-                              courseFaqs[index]['question']!,
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
+                          Text(
+                            courseFaqs[index]['question']!,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Expanded(
-                            flex: 1,
-                            child: Center(
-                              child: Icon(Icons.arrow_forward_ios, size: 17),
-                            ),
+                          Center(
+                            child: Icon(Icons.arrow_forward_ios, size: 17),
                           ),
                         ],
                       ),

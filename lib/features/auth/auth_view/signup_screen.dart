@@ -32,161 +32,163 @@ class SignUpScreen extends StatelessWidget {
         resizeToAvoidBottomInset: true,
         backgroundColor: Colors.white,
         appBar: AppBar(backgroundColor: Colors.yellow, toolbarHeight: 0),
-        body: SingleChildScrollView(
-          reverse: true,
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+        body: Center(
+          child: SingleChildScrollView(
+            reverse: true,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
 
-              children: [
+                children: [
 
 
-                SizedBox(
-                  height: context.screenHeight > 575
-                      ? AppSpacing.customSpacing(50)
-                      : AppSpacing.customSpacing(1),
-                ),
-
-                context.screenHeight > 575
-                    ? Image.asset("aesstes/logo.jpeg", width: 150)
-                    :  Image.asset("aesstes/logo.jpeg", width: 100),
-
-                SizedBox(height: AppSpacing.md),
-
-                AuthHeadingText(textString: AuthStrings.registerButton),
-
-                AuthParaGraphText(textString: AuthStrings.createAccount),
-
-                SizedBox(height: AppSpacing.md),
-
-                Focus(
-                  onFocusChange: (hasFocus) {
-                    if (!hasFocus) {
-                      nameValidator.value = Validators.name(
-                        nameController.text.toString(),
-                      );
-                    }
-                  },
-                  child: AuthTextField(
-                    textFieldFocusNode: nameFocusNode,
-
-                    textEditingController: nameController,
-                    labelText: AuthStrings.nameHint,
+                  SizedBox(
+                    height: context.screenHeight > 575
+                        ? AppSpacing.customSpacing(50)
+                        : AppSpacing.customSpacing(1),
                   ),
-                ),
 
+                  context.screenHeight > 575
+                      ? Image.asset("aesstes/logo.jpeg", width: 150)
+                      :  Image.asset("aesstes/logo.jpeg", width: 100),
 
-                ValueListenableBuilder(
-                  valueListenable: nameValidator,
-                  builder: (context, value, widget) {
-                    return Align(
-                      alignment: Alignment.topLeft,
-                      child: Text(
-                        value == 'Pass' ? '' : value,
-                        style: TextStyle(fontSize: 12, color: Colors.red),
-                      ),
-                    );
-                  },
-                ),
-                SizedBox(height: AppSpacing.md),
-                Focus(
-                  onFocusChange: (hasFocus) {
-                    if (!hasFocus) {
-                      emailValidator.value = Validators.email(
-                        emailController.text.toString(),
-                      );
-                    }
-                  },
-                  child: AuthTextField(
-                    textFieldFocusNode: emailFocusNode,
-                    textEditingController: emailController,
-                    labelText: AuthStrings.emailHint,
+                  SizedBox(height: AppSpacing.md),
+
+                  AuthHeadingText(textString: AuthStrings.registerButton),
+
+                  AuthParaGraphText(textString: AuthStrings.createAccount),
+
+                  SizedBox(height: AppSpacing.md),
+
+                  Focus(
+                    onFocusChange: (hasFocus) {
+                      if (!hasFocus) {
+                        nameValidator.value = Validators.name(
+                          nameController.text.toString(),
+                        );
+                      }
+                    },
+                    child: AuthTextField(
+                      textFieldFocusNode: nameFocusNode,
+
+                      textEditingController: nameController,
+                      labelText: AuthStrings.nameHint,
+                    ),
                   ),
-                ),
 
-                ValueListenableBuilder(
-                  valueListenable: emailValidator,
-                  builder: (context, value, widget) {
-                    return Align(
-                      alignment: Alignment.topLeft,
-                      child: Text(
-                        value == 'Pass' ? '' : value,
-                        style: TextStyle(fontSize: 12, color: Colors.red),
-                      ),
-                    );
-                  },
-                ),
-                SizedBox(height: AppSpacing.md),
-                Focus(
-                  onFocusChange: (hasFocus) {
-                    if (!hasFocus) {
+
+                  ValueListenableBuilder(
+                    valueListenable: nameValidator,
+                    builder: (context, value, widget) {
+                      return Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          value == 'Pass' ? '' : value,
+                          style: TextStyle(fontSize: 12, color: Colors.red),
+                        ),
+                      );
+                    },
+                  ),
+                  SizedBox(height: AppSpacing.md),
+                  Focus(
+                    onFocusChange: (hasFocus) {
+                      if (!hasFocus) {
+                        emailValidator.value = Validators.email(
+                          emailController.text.toString(),
+                        );
+                      }
+                    },
+                    child: AuthTextField(
+                      textFieldFocusNode: emailFocusNode,
+                      textEditingController: emailController,
+                      labelText: AuthStrings.emailHint,
+                    ),
+                  ),
+
+                  ValueListenableBuilder(
+                    valueListenable: emailValidator,
+                    builder: (context, value, widget) {
+                      return Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          value == 'Pass' ? '' : value,
+                          style: TextStyle(fontSize: 12, color: Colors.red),
+                        ),
+                      );
+                    },
+                  ),
+                  SizedBox(height: AppSpacing.md),
+                  Focus(
+                    onFocusChange: (hasFocus) {
+                      if (!hasFocus) {
+                        passwordValidator.value = Validators.password(
+                          passwordController.text.toString(),
+                        );
+                      }
+                    },
+                    child: AuthTextField(
+                      textFieldFocusNode: passwordFocusNode,
+                      textEditingController: passwordController,
+                      labelText: AuthStrings.passwordHint,
+                    ),
+                  ),
+
+                  ValueListenableBuilder(
+                    valueListenable: passwordValidator,
+                    builder: (context, value, widget) {
+                      return Align(
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          value == 'Pass' ? '' : value,
+                          style: TextStyle(fontSize: 12, color: Colors.red),
+                        ),
+                      );
+                    },
+                  ),
+
+                  SizedBox(height: AppSpacing.md),
+
+                  AuthButton(
+                    onPressed: () {
+                      nameFocusNode.unfocus();
+                      emailFocusNode.unfocus();
+                      passwordFocusNode.unfocus();
+
                       passwordValidator.value = Validators.password(
                         passwordController.text.toString(),
                       );
-                    }
-                  },
-                  child: AuthTextField(
-                    textFieldFocusNode: passwordFocusNode,
-                    textEditingController: passwordController,
-                    labelText: AuthStrings.passwordHint,
-                  ),
-                ),
 
-                ValueListenableBuilder(
-                  valueListenable: passwordValidator,
-                  builder: (context, value, widget) {
-                    return Align(
-                      alignment: Alignment.topLeft,
-                      child: Text(
-                        value == 'Pass' ? '' : value,
-                        style: TextStyle(fontSize: 12, color: Colors.red),
-                      ),
-                    );
-                  },
-                ),
-
-                SizedBox(height: AppSpacing.md),
-
-                AuthButton(
-                  onPressed: () {
-                    nameFocusNode.unfocus();
-                    emailFocusNode.unfocus();
-                    passwordFocusNode.unfocus();
-
-                    passwordValidator.value = Validators.password(
-                      passwordController.text.toString(),
-                    );
-
-                    emailValidator.value = Validators.email(
-                      emailController.text.toString(),
-                    );
-
-                    nameValidator.value = Validators.name(
-                      nameController.text.toString(),
-                    );
-
-                    if (emailValidator.value == 'Pass' &&
-                        passwordValidator.value == 'Pass') {
-                      BlocProvider.of<AuthCubit>(context).signUp(
-                        email: emailController.text.toString(),
-                        password: passwordController.text.toString(),
-                        name: nameController.text.toString(),
+                      emailValidator.value = Validators.email(
+                        emailController.text.toString(),
                       );
-                    }
-                  },
-                  childText: AuthStrings.registerButton,
-                ),
 
-                SizedBox(height: AppSpacing.md),
-                AuthRichText(
-                  callback: () {
-                    Navigator.pushNamed(context, RouteName.logInRoute);
-                  },
-                  richText1: AuthStrings.alreadyAccount,
-                  richText2: AuthStrings.logInNow,
-                ),
-              ],
+                      nameValidator.value = Validators.name(
+                        nameController.text.toString(),
+                      );
+
+                      if (emailValidator.value == 'Pass' &&
+                          passwordValidator.value == 'Pass') {
+                        BlocProvider.of<AuthCubit>(context).signUp(
+                          email: emailController.text.toString(),
+                          password: passwordController.text.toString(),
+                          name: nameController.text.toString(),
+                        );
+                      }
+                    },
+                    childText: AuthStrings.registerButton,
+                  ),
+
+                  SizedBox(height: AppSpacing.md),
+                  AuthRichText(
+                    callback: () {
+                      Navigator.pushNamed(context, RouteName.logInRoute);
+                    },
+                    richText1: AuthStrings.alreadyAccount,
+                    richText2: AuthStrings.logInNow,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

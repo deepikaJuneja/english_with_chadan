@@ -5,7 +5,7 @@ class ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return   Material(
+    return Material(
 
       child: Opacity(
         opacity: 0.08,

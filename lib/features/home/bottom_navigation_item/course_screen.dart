@@ -93,43 +93,46 @@ class _CourseScreenState extends State<CourseScreen> {
                 ],
               );
             } else {
-              return ListView.builder(
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  return Card(
-                    child: ListTile(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                BuunyVideos(docId: data[index]["product_id"]),
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: ListView.builder(
+                  itemCount: data.length,
+                  itemBuilder: (context, index) {
+                    return Card(
+                      child: ListTile(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  BuunyVideos(docId: data[index]["product_id"]),
+                            ),
+                          );
+                        },
+                        leading: ClipRRect(
+                          borderRadius: BorderRadius.circular(5),
+                          child: Image.network(
+                            data[index]["image_url"],
+                            width: 90,
                           ),
-                        );
-                      },
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: Image.network(
-                          data[index]["image_url"],
-                          width: 90,
+                        ),
+
+                        title: Text(
+                          data[index]["tittle"],
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        subtitle: Text(
+                          "author : Chandan sir",
+                          style: TextStyle(fontSize: 15, color: Colors.grey),
                         ),
                       ),
-
-                      title: Text(
-                        data[index]["tittle"],
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      subtitle: Text(
-                        "author : Chandan sir",
-                        style: TextStyle(fontSize: 15, color: Colors.grey),
-                      ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               );
             }
           }

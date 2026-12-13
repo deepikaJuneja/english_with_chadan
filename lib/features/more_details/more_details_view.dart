@@ -44,6 +44,10 @@ class _MoreDetailsScreenState extends State<MoreDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final isTab = screenSize.shortestSide > 600;
+    final bool isTabletLandscape = isTab && isLandscape;
     return BlocListener<PurchaseDataCubit, PurchasedDataState>(
       listener: (context, state) {
         if (state is LoadingPurchaseDataState) {
@@ -125,9 +129,21 @@ class _MoreDetailsScreenState extends State<MoreDetailsScreen> {
                   child: Column(
                     crossAxisAlignment: .start,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(AppSpacing.md),
-                        child: CachedNetworkImage(imageUrl: widget.imageUrl),
+
+                      Center(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(AppSpacing.md),
+                          child: CachedNetworkImage(
+                            imageUrl: widget.imageUrl,
+                            width: isTabletLandscape
+                                ? screenSize.width * 0.6
+                                : null,
+                            height: isTabletLandscape
+                                ? screenSize.height * 0.50
+                                : (isLandscape ? screenSize.height * 0.40 : null),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.md),
                       titleText(text: HomeStrings.courseIncludesTitle),
@@ -214,7 +230,7 @@ class _MoreDetailsScreenState extends State<MoreDetailsScreen> {
                             fixedSize: Size(100, 45),
 
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5),
+                              borderRadius: BorderRadius.circular(15),
                             ),
                           ),
                           child: Text(
@@ -237,18 +253,22 @@ class _MoreDetailsScreenState extends State<MoreDetailsScreen> {
   }
 
   Widget titleText({required String text}) {
-    return Text(
-      text,
-      style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+      ),
     );
   }
 
   Widget labelText({required String text}) {
-    return Text(
-      text,
-      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+      ),
     );
   }
 }
-
-

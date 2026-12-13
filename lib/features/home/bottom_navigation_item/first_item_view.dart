@@ -66,6 +66,11 @@ class _FirstItemState extends State<FirstItem> {
         return SingleChildScrollView(
           child: Column(
             children: [
+              // Container(
+              //   height: 100,
+              //   width: double.infinity,
+              //   color: Colors.brown,
+              // ),
               ShimmerView(),
               ShimmerView(),
               ShimmerView(),
@@ -79,99 +84,105 @@ class _FirstItemState extends State<FirstItem> {
           if (homeState is LoadedHomeState) {
             var data = homeState.data;
             if (data.isNotEmpty) {
-              return ListView.builder(
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: CachedNetworkImage(
-                      imageUrl: data[index].imageUrl,
+              return Center(
+                child: SizedBox(
+                  width: MediaQuery.sizeOf(context).width > 750 ? 750: double.infinity,
+                  child: ListView.builder(
+                    itemCount: data.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: CachedNetworkImage(
+                          imageUrl: data[index].imageUrl,
 
-                      placeholder: (context, placholder) {
-                        return ShimmerView();
-                      },
-                      imageBuilder: (context, imageProvider) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(height: 10),
-                            Text(
-                              data[index].title,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(height: 10),
-                            InkWell(
-                              onTap: (){
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => MoreDetailsScreen(
-                                      tittle: data[index].title,
-                                      price: data[index].price,
-                                      imageUrl: data[index].imageUrl,
-                                      courseSyllabus:
-                                      data[index].courseSyllabus,
-                                      offerings: data[index].offerings,
-                                      packageName: data[index].packageName,
-                                      courseName: data[index].title,
-                                      productId: data[index].productId,
-                                    ),
+                          placeholder: (context, placholder) {
+                            return ShimmerView();
+                          },
+                          imageBuilder: (context, imageProvider) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+
+                              children: [
+                                SizedBox(height: 10),
+                                Text(
+                                  data[index].title,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                );
-                              },
-                              child: ClipRRect(
-                                borderRadius: BorderRadiusGeometry.circular(20),
-                                child: Image(
-                                  image: imageProvider,
-                                  width: double.infinity,
-                                  fit: BoxFit.fill,
                                 ),
-                              ),
-                            ),
-                            SizedBox(height: 10),
-                            InkWell(
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => MoreDetailsScreen(
-                                      tittle: data[index].title,
-                                      price: data[index].price,
-                                      imageUrl: data[index].imageUrl,
-                                      courseSyllabus:
+                                SizedBox(height: 10),
+                                InkWell(
+                                  onTap: (){
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => MoreDetailsScreen(
+                                          tittle: data[index].title,
+                                          price: data[index].price,
+                                          imageUrl: data[index].imageUrl,
+                                          courseSyllabus:
                                           data[index].courseSyllabus,
-                                      offerings: data[index].offerings,
-                                      packageName: data[index].packageName,
-                                      courseName: data[index].title,
-                                      productId: data[index].productId,
+                                          offerings: data[index].offerings,
+                                          packageName: data[index].packageName,
+                                          courseName: data[index].title,
+                                          productId: data[index].productId,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadiusGeometry.circular(20),
+                                    child: Image(
+                                      image: imageProvider,
+                                      width: double.infinity,
+                                      fit: BoxFit.fill,
                                     ),
                                   ),
-                                );
-                              },
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "More Details",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                ),
+                                SizedBox(height: 10),
+                                InkWell(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => MoreDetailsScreen(
+                                          tittle: data[index].title,
+                                          price: data[index].price,
+                                          imageUrl: data[index].imageUrl,
+                                          courseSyllabus:
+                                              data[index].courseSyllabus,
+                                          offerings: data[index].offerings,
+                                          packageName: data[index].packageName,
+                                          courseName: data[index].title,
+                                          productId: data[index].productId,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "More Details",
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(width: 5),
+                                      Icon(Icons.arrow_forward_outlined),
+                                    ],
                                   ),
-                                  SizedBox(width: 5),
-                                  Icon(Icons.arrow_forward_outlined),
-                                ],
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  );
-                },
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ),
               );
             }
           }

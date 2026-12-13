@@ -36,15 +36,12 @@ class ForgotScreen extends StatelessWidget {
           FlushBaar.flusBaar(Message: state.error.toString(), context: context);
         }
         if (state is AuthSuccessfulState) {
-
           Navigator.pop(context);
           showDialog(
             barrierDismissible: true,
             context: context,
             builder: (context) {
-              return Center(
-                child:  DialogWidget(),
-              );
+              return Center(child: DialogWidget());
             },
           );
         }
@@ -53,7 +50,14 @@ class ForgotScreen extends StatelessWidget {
         top: false,
         child: Scaffold(
           backgroundColor: Colors.white,
-          appBar: AppBar(backgroundColor: Colors.yellow, toolbarHeight: 0),
+          appBar: AppBar(
+            backgroundColor: Colors.yellow,
+            leading: InkWell(
+              onTap:(){ Navigator.pop(context);
+              },
+              child: Icon(Icons.arrow_back, color: Colors.black),
+            ),
+          ),
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Stack(
@@ -63,7 +67,7 @@ class ForgotScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     context.screenHeight > 575
-                        ? Image.asset( AppImages.logo, width: 150)
+                        ? Image.asset(AppImages.logo, width: 120)
                         : Image.asset(AppImages.logo, width: 100),
 
                     const SizedBox(height: AppSpacing.md),
@@ -141,8 +145,7 @@ class ForgotScreen extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text:
-                               AuthStrings.forgetPasswordRichTextString2,
+                            text: AuthStrings.forgetPasswordRichTextString2,
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
